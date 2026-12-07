@@ -1,4 +1,8 @@
-import pyshark, base64, base58
+import asyncio
+import base64
+
+import base58
+import pyshark
 
 #################
 # Basic         #
@@ -11,8 +15,8 @@ def Base58Decoder(text):
 
 def Base64Decoder(text):
 	#base64_bytes = text.encode('ascii')
-  
-	sample_string_bytes = base64.b64decode(text) 
+
+	sample_string_bytes = base64.b64decode(text)
 	sample_string = sample_string_bytes.decode('ascii')
 
 	print('[+] Base64 decoded.')
@@ -30,7 +34,9 @@ while DOMAIN_NAME == '':
 	DOMAIN_NAME = input('Domain Name (Example: badbaddoma.in): ')
 print(f'[+] Domain Name set to {DOMAIN_NAME}')
 
-cap = pyshark.FileCapture(file_cap, keep_packets=False)
+loop = asyncio.new_event_loop()
+asyncio.set_event_loop(loop)
+cap = pyshark.FileCapture(file_cap, keep_packets=False, eventloop=loop)
 des = []
 
 # Filtering for user's domain name from user's .pcap file
